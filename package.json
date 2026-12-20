@@ -1,0 +1,39 @@
+{
+  "name": "kohraguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "services/*",
+    "infra"
+  ],
+  "scripts": {
+    "verify": "vitest run",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tools",
+    "build": "npm run build -w @kohraguard/core && npm run build -w @kohraguard/web && npm run build -w @kohraguard/backend",
+    "web:dev": "npm run dev -w @kohraguard/web",
+    "web:build": "npm run build -w @kohraguard/web",
+    "desk": "tsx tools/desk.ts"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1194.0",
+    "@aws-sdk/client-cloudfront": "^3.1194.0",
+    "@aws-sdk/client-lambda": "^3.1194.0",
+    "@aws-sdk/client-polly": "^3.1194.0",
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/client-sfn": "^3.1194.0",
+    "@aws-sdk/client-ssm": "^3.1194.0",
+    "@aws-sdk/credential-providers": "^3.1194.0",
+    "@cedar-policy/cedar-wasm": "^4.4.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^22.15.0",
+    "aws-cdk": "^2.1151.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "KohraGuard": {
+    "entityTypes": {
+      "VisitorSession": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "sessionId": { "type": "String" },
+            "simulatedRole": { "type": "String" }
+          }
+        }
+      },
+      "TeamOperator": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "operatorId": { "type": "String" },
+            "dutyRole": { "type": "String" },
+            "consentActive": { "type": "Boolean" }
+          }
+        }
+      },
+      "BoundDriver": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "driverChatHash": { "type": "String" },
+            "boundRunId": { "type": "String" },
+            "boundEdition": { "type": "Long" },
+            "boundMessageId": { "type": "String" }
+          }
+        }
+      },
+      "Workflow": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "workflowName": { "type": "String" },
+            "channel": { "type": "String" }
+          }
+        }
+      },
+      "TrialSnapshot": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "mode": { "type": "String" },
+            "ownerSessionId": { "type": "String" },
+            "previewDecision": { "type": "String" },
+            "isStale": { "type": "Boolean" },
+            "approvedRecipient": { "type": "Boolean" }
+          }
+        }
+      },
+      "Incident": {
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "runId": { "type": "String" },
+            "mode": { "type": "String" },
+            "ownerSessionId": { "type": "String" },
+            "noticeState": { "type": "String" },
+            "ownerState": { "type": "String" },
+            "caseState": { "type": "String" },
+            "deliveryState": { "type": "String" },
+            "boundEdition": { "type": "Long" },
+            "boundMessageId": { "type": "String" },
+            "approvedRecipient": { "type": "Boolean" },
+            "armed": { "type": "Boolean" }
+          }
+        }
+      }
+    },
+    "actions": {
+      "IssueHold": {
+        "appliesTo": {
+          "principalTypes": ["VisitorSession", "TeamOperator"],
+          "resourceTypes": ["TrialSnapshot"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "requestedMode": { "type": "String" },
+              "consentActive": { "type": "Boolean" }
+            }
+          }
+        }
+      },
+      "SendPhone": {
+        "appliesTo": {
+          "principalTypes": ["Workflow"],
+          "resourceTypes": ["Incident"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "isExpired": { "type": "Boolean" },
+              "alreadyAttempted": { "type": "Boolean" }
+            }
+          }
+        }
+      },
+      "Acknowledge": {
+        "appliesTo": {
+          "principalTypes": ["BoundDriver", "VisitorSession"],
+          "resourceTypes": ["Incident"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "deadlineReached": { "type": "Boolean" },
+              "messageId": { "type": "String" },
+              "edition": { "type": "Long" }
+            }
+          }
+        }
+      },
+      "Escalate": {
+        "appliesTo": {
+          "principalTypes": ["Workflow"],
+          "resourceTypes": ["Incident"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "overdueUnanswered": { "type": "Boolean" },
+              "deliveryFailed": { "type": "Boolean" }
+            }
+          }
+        }
+      },
+      "TakeReview": {
+        "appliesTo": {
+          "principalTypes": ["TeamOperator", "VisitorSession"],
+          "resourceTypes": ["Incident"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "requestedMode": { "type": "String" }
+            }
+          }
+        }
+      },
+      "ResolveDrill": {
+        "appliesTo": {
+          "principalTypes": ["TeamOperator", "VisitorSession"],
+          "resourceTypes": ["Incident"],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "hasRecheckEvidence": { "type": "Boolean" },
+              "recheckIsFresh": { "type": "Boolean" },
+              "coverageComplete": { "type": "Boolean" },
+              "holdStillPresent": { "type": "Boolean" },
+              "localConfirmationChecked": { "type": "Boolean" },
+              "requestedMode": { "type": "String" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/500.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+@import "tailwindcss";
+
+:root {
+  --kg-ink: #0b1015;
+  --kg-surface: #111820;
+  --kg-surface-elevated: #151e28;
+  --kg-wash: #013357;
+  --kg-hairline: #33414c;
+  --kg-road-edge: #38526a;
+  --kg-fg: #f6f7f4;
+  --kg-muted: #acbfcc;
+  --kg-hold: #ff6200;
+  --kg-source: #0578ff;
+  --kg-alert: #ff4d8b;
+  --kg-ack: #6ee750;
+  --kg-brief: #b052ff;
+  --kg-focus: #80bdff;
+  --kg-mist: #8bb6d5;
+
+  /* shadcn semantic tokens mapped directly to KohraGuard palette */
+  --background: #0b1015;
+  --foreground: #f6f7f4;
+  --card: #111820;
+  --card-foreground: #f6f7f4;
+  --popover: #111820;
+  --popover-foreground: #f6f7f4;
+  --primary: #ff6200;
+  --primary-foreground: #0b1015;
+  --secondary: #151e28;
+  --secondary-foreground: #f6f7f4;
+  --muted: #151e28;
+  --muted-foreground: #acbfcc;
+  --accent: #182430;
+  --accent-foreground: #f6f7f4;
+  --destructive: #ff4d8b;
+  --destructive-foreground: #0b1015;
+  --border: #33414c;
+  --input: #33414c;
+  --ring: #80bdff;
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "IBM Plex Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans", sans-serif;
+  --font-hi: "Noto Sans Devanagari", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --animate-spotlight: spotlight-sweep 600ms cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+@keyframes spotlight-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(-62%, -48%) scale(0.7);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.35;
+    transform: translate(-45%, -38%) scale(1);
+  }
+}
+
+@keyframes beam-trace {
+  0% {
+    stroke-dashoffset: 640;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.18;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--kg-ink);
+    color: var(--kg-fg);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--kg-ink);
+    color: var(--kg-fg);
+    overflow-x: clip;
+  }
+
+  * {
+    border-color: var(--kg-hairline);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kg-focus);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display-gate {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+}
+
+.font-hi-text {
+  font-family: var(--font-hi);
+  letter-spacing: 0 !important;
+  line-height: 1.5;
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-expired-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 77, 139, 0.12) 0px,
+    rgba(255, 77, 139, 0.12) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+/* Custom dark scrollbar matching KohraGuard palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1015;
+}
+::-webkit-scrollbar-thumb {
+  background: #33414c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4e6273;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spotlight,
+  [data-beam-trace] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@layer base {
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  main, [role="status"], [role="alert"], [data-slot="popover-content"] {
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    color: var(--kg-ink);
+    background: var(--kg-focus);
+  }
+}

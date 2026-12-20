@@ -1,0 +1,88 @@
+{
+  "fixtureId": "dec15-2025-yamuna-corridor",
+  "schemaVersion": "1.0.0",
+  "parserVersion": "1.0.0",
+  "retrievedAtUtc": "2026-12-20T00:03:56.860Z",
+  "queryUrl": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=28.47,28.12,27.50,27.18&longitude=77.51,77.56,77.67,78.01&start_date=2025-12-14&end_date=2025-12-15&hourly=visibility,temperature_2m,dew_point_2m,wind_speed_10m,relative_humidity_2m&wind_speed_unit=ms&timezone=GMT",
+  "sha256": "4a6839db7b28b4943f095438f252dfe2c89848a423b76398c56644a8206cd8ce",
+  "byteLength": 10439,
+  "attribution": {
+    "provider": "Open-Meteo Historical Forecast API",
+    "url": "https://open-meteo.com/en/docs/historical-forecast-api",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Weather data by Open-Meteo (CC BY 4.0); area samples and screening rules by KohraGuard."
+  },
+  "requestedAnchors": [
+    {
+      "id": "greater-noida",
+      "name": "Greater Noida",
+      "latitude": 28.47,
+      "longitude": 77.51
+    },
+    {
+      "id": "jewar",
+      "name": "Jewar",
+      "latitude": 28.12,
+      "longitude": 77.56
+    },
+    {
+      "id": "mathura",
+      "name": "Mathura",
+      "latitude": 27.5,
+      "longitude": 77.67
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "latitude": 27.18,
+      "longitude": 78.01
+    }
+  ],
+  "hourlyUnits": {
+    "time": "iso8601",
+    "visibility": "m",
+    "temperature_2m": "°C",
+    "dew_point_2m": "°C",
+    "wind_speed_10m": "m/s",
+    "relative_humidity_2m": "%"
+  },
+  "returnedGrid": [
+    {
+      "index": 0,
+      "location_id": 0,
+      "latitude": 28.50615,
+      "longitude": 77.50853,
+      "elevation": 200,
+      "timezone": "GMT",
+      "utc_offset_seconds": 0
+    },
+    {
+      "index": 1,
+      "location_id": 1,
+      "latitude": 28.154655,
+      "longitude": 77.579185,
+      "elevation": 197,
+      "timezone": "GMT",
+      "utc_offset_seconds": 0
+    },
+    {
+      "index": 2,
+      "location_id": 2,
+      "latitude": 27.521967,
+      "longitude": 77.70437,
+      "elevation": 182,
+      "timezone": "GMT",
+      "utc_offset_seconds": 0
+    },
+    {
+      "index": 3,
+      "location_id": 3,
+      "latitude": 27.170473,
+      "longitude": 77.973274,
+      "elevation": 173,
+      "timezone": "GMT",
+      "utc_offset_seconds": 0
+    }
+  ]
+}

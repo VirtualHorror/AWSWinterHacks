@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "namespace": "KohraGuard",
+  "policies": {
+    "permit-visitor-issue-sandbox-hold": {
+      "effect": "permit",
+      "action": "IssueHold",
+      "plainReason": "Browser session may issue a sandbox hold drill from a valid non-stale HOLD preview."
+    },
+    "permit-operator-issue-team-hold": {
+      "effect": "permit",
+      "action": "IssueHold",
+      "plainReason": "Consented team operator may issue a team hold drill for the single approved recipient."
+    },
+    "permit-workflow-send-phone": {
+      "effect": "permit",
+      "action": "SendPhone",
+      "plainReason": "Step Functions workflow may send one phone drill on an armed, active, approved team incident."
+    },
+    "permit-driver-ack-team-incident": {
+      "effect": "permit",
+      "action": "Acknowledge",
+      "plainReason": "Bound driver may acknowledge the active edition before the 35-second deadline."
+    },
+    "permit-visitor-ack-sandbox-incident": {
+      "effect": "permit",
+      "action": "Acknowledge",
+      "plainReason": "Sandbox session owner may record simulated driver acknowledgement before deadline."
+    },
+    "permit-workflow-escalate": {
+      "effect": "permit",
+      "action": "Escalate",
+      "plainReason": "Workflow may escalate an unanswered overdue or delivery-failed hold to the supervisor inbox."
+    },
+    "permit-operator-take-review": {
+      "effect": "permit",
+      "action": "TakeReview",
+      "plainReason": "Duty supervisor may claim responsibility for an escalated or needs-review team incident."
+    },
+    "permit-visitor-take-sandbox-review": {
+      "effect": "permit",
+      "action": "TakeReview",
+      "plainReason": "Sandbox owner may claim responsibility in the simulated supervisor view."
+    },
+    "permit-operator-resolve-drill": {
+      "effect": "permit",
+      "action": "ResolveDrill",
+      "plainReason": "Supervisor role may resolve an open team drill when all safety invariants pass."
+    },
+    "permit-visitor-resolve-sandbox-drill": {
+      "effect": "permit",
+      "action": "ResolveDrill",
+      "plainReason": "Sandbox supervisor may resolve an open browser drill when all safety invariants pass."
+    },
+    "forbid-cross-mode-sandbox-to-team": {
+      "effect": "forbid",
+      "action": "IssueHold",
+      "plainReason": "Public browser sessions can never issue or trigger a team phone drill."
+    },
+    "forbid-issue-stale-preview": {
+      "effect": "forbid",
+      "action": "IssueHold",
+      "plainReason": "Cannot issue a hold from a stale weather preview."
+    },
+    "forbid-phone-send-in-sandbox": {
+      "effect": "forbid",
+      "action": "SendPhone",
+      "plainReason": "Sandbox rehearsals are isolated to the browser inbox and cannot send phone messages."
+    },
+    "forbid-phone-send-unarmed-or-unapproved": {
+      "effect": "forbid",
+      "action": "SendPhone",
+      "plainReason": "Outbound phone delivery is disabled (unarmed) or recipient is not approved."
+    },
+    "forbid-phone-send-expired-or-attempted": {
+      "effect": "forbid",
+      "action": "SendPhone",
+      "plainReason": "Cannot send an expired, inactive, or already attempted phone notice."
+    },
+    "forbid-cross-mode-visitor-on-team-incident": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "Public browser sessions have zero authority over private team incidents."
+    },
+    "forbid-ack-after-deadline": {
+      "effect": "forbid",
+      "action": "Acknowledge",
+      "plainReason": "The 35-second acknowledgement deadline has already passed; supervisor review is pending."
+    },
+    "forbid-ack-when-escalated-or-inactive": {
+      "effect": "forbid",
+      "action": "Acknowledge",
+      "plainReason": "Already escalated, expired, or superseded. Supervisor review is pending."
+    },
+    "forbid-ack-wrong-edition": {
+      "effect": "forbid",
+      "action": "Acknowledge",
+      "plainReason": "Callback edition does not match the current active incident edition."
+    },
+    "forbid-escalate-already-owned-or-resolved": {
+      "effect": "forbid",
+      "action": "Escalate",
+      "plainReason": "Incident is already acknowledged, claimed, or resolved."
+    },
+    "forbid-resolve-without-owner": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "No driver acknowledgement or supervisor ownership has been recorded yet."
+    },
+    "forbid-resolve-missing-or-stale-recheck": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "A fresh later evidence packet (within 60 s) is required before closing."
+    },
+    "forbid-resolve-unknown-coverage": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "Corridor coverage is incomplete; unknown areas cannot clear a hold."
+    },
+    "forbid-resolve-hold-still-present": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "The latest check still shows a hold near Mathura."
+    },
+    "forbid-resolve-missing-local-confirmation": {
+      "effect": "forbid",
+      "action": "ResolveDrill",
+      "plainReason": "Supervisor must confirm a local recheck before resolving the drill."
+    }
+  }
+}

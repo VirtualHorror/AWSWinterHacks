@@ -1,0 +1,81 @@
+// KohraGuard — Deployed AWS Architecture (ap-south-1, 98 CloudFormation Resources)
+// Paste directly into https://app.eraser.io/ (Architecture Diagram) and export as docs/architecture.png
+
+direction right
+
+People [label: "Users & Devices"] {
+  Visitor [label: "Public Browser\n(Zero-Login Sandbox)"]
+  Operator [label: "Operator Browsers\n(/dispatch + /supervisor)"]
+  Desk [label: "Loopback Adapter\n(tools/desk.ts · 127.0.0.1:4785)"]
+  Driver [label: "Consented Parked Driver\n(Telegram Mobile)"]
+}
+
+Edge [label: "Single-Origin Edge"] {
+  CDN [icon: aws-cloudfront, label: "Amazon CloudFront\n(/* · /audio/* · /v1/*)"]
+}
+
+Mumbai [label: "AWS Mumbai (ap-south-1) · KohraGuard CDK Stack"] {
+  Site [icon: aws-s3, label: "Private S3 Bucket (OAC)\nWeb App + 17.3 s Kajal MP3"]
+  Gateway [icon: aws-api-gateway, label: "HTTP API v2\n(Stage Throttling)"]
+  Public [icon: aws-lambda, label: "publicApi\n(Node 22 ESM)"]
+  OperatorFn [icon: aws-lambda, label: "operatorApi\n(IAM-Only Private)"]
+  Webhook [icon: aws-lambda, label: "telegramWebhook\n(Secret + Actor Check)"]
+  Policy [icon: aws-verified-permissions, label: "Verified Permissions\n(STRICT · 25 Cedar Policies)"]
+  Workflow [icon: aws-step-functions, label: "Step Functions Standard\n(T+35 s ACK · T+90 s Expiry)"]
+  Workers [icon: aws-lambda, label: "5 Task Lambdas\n(Notify · Ownership · Escalate · Review · Fault)"]
+  Polly [icon: aws-polly, label: "Amazon Polly\n(Neural Kajal hi-IN/en-IN)"]
+  Cases [icon: aws-dynamodb, label: "DynamoDB: PublicCases\n(Versioned Runs + 5m Cache)"]
+  Bindings [icon: aws-dynamodb, label: "DynamoDB: PrivateBindings\n(ACTIVE · BIND# · UPDATE#)"]
+  SSM [icon: aws-systems-manager, label: "SSM Parameter Store\n(Switches + SecureString)"]
+  Brief [icon: aws-lambda, label: "briefComposer\n(Strands SDK · 3 s Budget)"]
+  Obs [icon: aws-cloudwatch, label: "CloudWatch & X-Ray\n(3-Day Logs · 6 Alarms)"]
+}
+
+APAC [label: "APAC Inference Profile"] {
+  Nova [icon: aws-bedrock, label: "Bedrock Nova Lite\n(apac.amazon.nova-lite-v1:0)"]
+}
+
+External [label: "External Providers"] {
+  OpenMeteo [label: "Open-Meteo API\n(4-Area Batch · CC BY 4.0)"]
+  Telegram [label: "Telegram Bot API\n(sendVoice + Callback)"]
+}
+
+Visitor > CDN: HTTPS single origin
+CDN > Site: /* and /audio/* (OAC)
+CDN > Gateway: /v1/* (no cache)
+Gateway > Public: 6 public routes
+Public > OpenMeteo: 4-area batch (5m cache)
+Public > Cases: Sandbox drills & receipts
+Public > Workflow: Browser-only drill
+Public --> Policy: IssueHold · Ack · ResolveDrill
+
+Operator > Desk: Loopback HTTP + nonce
+Desk > OperatorFn: IAM InvokeFunction
+OperatorFn > Cases: Team runs & inbox
+OperatorFn > Bindings: ACTIVE pointer
+OperatorFn > Workflow: Armed team drill
+OperatorFn --> Policy: IssueHold · TakeReview · ResolveDrill
+OperatorFn --> SSM: team-send-armed
+OperatorFn --> Workflow: Filtered GetExecutionHistory
+OperatorFn --> Brief: Escalated shift brief
+
+Brief --> SSM: /kohraguard/ai-enabled
+Brief --> Nova: Clause ID selection (maxTokens 96)
+
+Workflow > Workers: Timed task states
+Workers --> Policy: SendPhone · Escalate
+Workers --> SSM: Armed + Telegram creds
+Workers > Polly: 17.3 s bilingual MP3
+Workers > Cases: Conditional state events
+Workers > Bindings: ATTEMPT# & BIND#
+Workers > Telegram: Armed team sendVoice
+Workflow --> Obs: Metrics & alarms
+
+Telegram > Driver: Voice note + single receipt URL + ACK button
+Driver > Telegram: Tap Acknowledge (<35 s)
+Telegram > Gateway: POST /v1/telegram
+Gateway > Webhook: Secret-verified callback
+Webhook --> SSM: Webhook secret & chat ID
+Webhook --> Policy: BoundDriver Acknowledge
+Webhook > Bindings: Check BIND# + write UPDATE#
+Webhook > Cases: Conditional DRIVER_ACKNOWLEDGED

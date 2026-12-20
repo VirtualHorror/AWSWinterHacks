@@ -1,0 +1,33 @@
+# Raw local reference materials and Turn-1 trial drafts (NEVER publish)
+Reference_MD_Files/
+Architecture Diagrams/
+AWS New Branding - Builder Focused/
+_turn1_trials/
+_turn1_trials.zip
+Recordings/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.vite/
+cdk.out/
+coverage/
+*.tsbuildinfo
+
+# Local secrets & environment overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Local inspection & scratch outputs
+.impeccable/
+.impeccable-shots/
+playwright-report/
+test-results/
+.DS_Store
+*.log
+npm-debug.log*
+
+cdk.context.json
