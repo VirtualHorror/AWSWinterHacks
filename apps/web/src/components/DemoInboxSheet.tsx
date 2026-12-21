@@ -1,3 +1,4 @@
+import { displayMessage } from "@/lib/display-copy";
 import { useState, type RefObject } from "react";
 import {
   computeDrillClock,
@@ -210,7 +211,7 @@ export function DemoInboxSheet({
 
       {lastError && !redundantDenyAlert && (
         <p role="alert" className="mt-3 text-sm text-destructive">
-          {lastError}
+          {displayMessage(lastError)}
         </p>
       )}
       {!team && !isResolved && activeRole === "driver" ? (
@@ -226,7 +227,7 @@ export function DemoInboxSheet({
               <p className="mt-2 text-sm text-[#F6F7F4]">
                 {isResolved
                   ? "Drill resolved · no departure authorized."
-                  : "Actionable driver copy, audio playback, and acknowledgement are removed. The hold is still open — ask the duty supervisor."}
+                  : "Actionable driver copy, audio playback, and acknowledgement are removed. The hold is still open - ask the duty supervisor."}
               </p>
               {run.driverAckedAtUtc && (
                 <p className="tabular-mono mt-2 text-xs text-[#6EE750]">
@@ -329,7 +330,7 @@ export function DemoInboxSheet({
                 <p lang="hi" className="font-hi-text mt-2 text-sm text-[#F6F7F4]">
                   “{notice.hi.voiceScript}”
                 </p>
-                <p className="mt-1.5 text-xs text-[#ACBFCC]">“{notice.en.voiceScript}”</p>
+                <p className="mt-1.5 text-xs text-[#ACBFCC]">“{displayMessage(notice.en.voiceScript)}”</p>
               </div>
             </>
           )}
@@ -340,7 +341,7 @@ export function DemoInboxSheet({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="tabular-mono text-xs uppercase tracking-wider text-[#FF4D8B]">
-                DUTY SUPERVISOR INBOX · COACH {run.shortLabel}
+                DUTY SUPERVISOR INBOX · BUS {run.shortLabel}
               </p>
               <h3 className="mt-1 text-xl font-bold text-[#F6F7F4]">
                 {isResolved
@@ -431,7 +432,7 @@ export function DemoInboxSheet({
                         ? dutyBrief.status === "VERIFIED_SELECTION"
                           ? "Strands + Nova Lite"
                           : "Deterministic template"
-                        : "Live Bedrock is IAM-only on /supervisor"}
+                        : "Live Bedrock is IAM-only on /supervisor (private operator desk with a local IAM bridge to Mumbai Lambda)"}
                     </span>
                   </div>
                   <p className="mt-2 text-sm font-medium text-[#F6F7F4]">{dutyBrief.text}</p>
@@ -458,7 +459,7 @@ export function DemoInboxSheet({
                       </button>
                     ) : (
                       <span className="tabular-mono text-[11px] text-[#ACBFCC]">
-                        Full GetExecutionHistory is IAM-only on /supervisor
+                        GetExecutionHistory is IAM-only on /supervisor (private operator desk). This view shows recorded case events.
                       </span>
                     )}
                   </div>
@@ -487,7 +488,7 @@ export function DemoInboxSheet({
                         <li key={evt.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1.5">
                           <div className="flex flex-wrap items-center gap-x-2.5">
                             <time className="tabular-mono text-[#ACBFCC]">{evt.timestampIstLabel}</time>
-                            <span className="font-semibold text-[#F6F7F4]">{evt.title}</span>
+                            <span className="font-semibold text-[#F6F7F4]">{displayMessage(evt.title)}</span>
                           </div>
                           <span className="tabular-mono text-[11px] text-[#80BDFF]">{evt.actor}</span>
                         </li>
@@ -509,7 +510,7 @@ export function DemoInboxSheet({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="tabular-mono inline-flex items-center gap-1.5 font-bold text-[#F6F7F4]">
                   <ShieldAlert className="size-4 shrink-0 text-[#FF4D8B]" aria-hidden="true" />
-                  {resolveRefusal.source === "AVP" ? "AVP" : "Preview"} · {resolveRefusal.action} →{" "}
+                  {resolveRefusal.source === "AVP" ? "Amazon Verified Permissions (Cedar)" : "Preview"} · {resolveRefusal.action} →{" "}
                   <span className="text-[#FF4D8B]">{resolveRefusal.verdict}</span>
                 </span>
                 {resolveRefusal.determiningAliases.length > 0 && (
@@ -518,7 +519,7 @@ export function DemoInboxSheet({
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 text-sm font-medium text-[#F6F7F4]">{resolveRefusal.plainReason}</p>
+              <p className="mt-1.5 text-sm font-medium text-[#F6F7F4]">{displayMessage(resolveRefusal.plainReason)}</p>
               <p className="tabular-mono mt-1 text-[11px] text-[#ACBFCC]">
                 {resolveRefusal.source === "AVP"
                   ? `Amazon Verified Permissions · ${resolveRefusal.latencyMs} ms · ${formatIstTime(Date.parse(resolveRefusal.evaluatedAtUtc), true)}`
@@ -544,7 +545,7 @@ export function DemoInboxSheet({
                       <span>
                         {run.recheckPacket
                           ? "Evidence is stale. Reload and confirm the recheck again."
-                          : "Load later archive evidence to review the Mathura hold."}
+                          : "Load the later archive evidence to review the Mathura hold. Both hours passed the weather checks at all four stops."}
                       </span>
                     )}
                   </div>
@@ -554,7 +555,7 @@ export function DemoInboxSheet({
                     disabled={disabled}
                     className="min-h-11 rounded border border-[#0578FF] bg-[#0578FF]/15 px-3.5 text-xs font-semibold text-[#80BDFF] hover:bg-[#0578FF]/25"
                   >
-                    Load 11:30 + 12:30 evidence packet
+                    Load two later cleared weather hours (11:30 &amp; 12:30 IST)
                   </button>
                 </div>
 
@@ -580,8 +581,12 @@ export function DemoInboxSheet({
                   </button>
                   <span className="text-xs text-[#ACBFCC]">
                     {fresh && localChecked
-                      ? "Ready to submit live Cedar ResolveDrill evaluation."
-                      : "Clickable anytime — early attempts invoke live AVP ResolveDrill and return DENY."}
+                      ? local
+                        ? "Ready to simulate the Cedar ResolveDrill evaluation."
+                        : "Ready to submit live Cedar ResolveDrill evaluation."
+                      : local
+                        ? "Clickable anytime. Early attempts simulate a Cedar ResolveDrill check and return DENY."
+                        : "Clickable anytime. Early attempts invoke Amazon Verified Permissions (Cedar) for ResolveDrill and return DENY."}
                   </span>
                 </div>
 
@@ -595,7 +600,7 @@ export function DemoInboxSheet({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="tabular-mono inline-flex items-center gap-1.5 font-bold text-[#F6F7F4]">
                         <ShieldAlert className="size-4 shrink-0 text-[#FF4D8B]" aria-hidden="true" />
-                        {resolveRefusal.source === "AVP" ? "AVP" : "Preview"} · {resolveRefusal.action} →{" "}
+                        {resolveRefusal.source === "AVP" ? "Amazon Verified Permissions (Cedar)" : "Preview"} · {resolveRefusal.action} →{" "}
                         <span className="text-[#FF4D8B]">{resolveRefusal.verdict}</span>
                       </span>
                       {resolveRefusal.determiningAliases.length > 0 && (
@@ -604,7 +609,7 @@ export function DemoInboxSheet({
                         </span>
                       )}
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-[#F6F7F4]">{resolveRefusal.plainReason}</p>
+                    <p className="mt-1.5 text-sm font-medium text-[#F6F7F4]">{displayMessage(resolveRefusal.plainReason)}</p>
                     <p className="tabular-mono mt-1 text-[11px] text-[#ACBFCC]">
                       {resolveRefusal.source === "AVP"
                         ? `Amazon Verified Permissions · ${resolveRefusal.latencyMs} ms · ${formatIstTime(Date.parse(resolveRefusal.evaluatedAtUtc), true)}`

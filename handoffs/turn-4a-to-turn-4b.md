@@ -1,5 +1,7 @@
 # Turn 4A → Turn 4B Handoff Note
 
+> Historical snapshot from 20 December. See the [current handoff](../HANDOFF.md) for the submission status and local review instructions. Amazon Verified Permissions (Cedar) appears as AVP in the original UI and logs.
+
 - **Timestamp (IST):** 2026-12-20 13:14 IST
 - **Branch:** `main` (uncommitted clean baseline; `origin` → `https://github.com/VirtualHorror/AWSWinterHacks.git`)
 - **Live Public URL:** `https://d2l5k41kdjatjt.cloudfront.net`
@@ -7,14 +9,14 @@
 
 ## Completed in Turn 4A (Phone Drill Tuning & Operator UI Visibility Polish)
 
-1. **CloudWatch & DynamoDB diagnosis of `TEAM-CH3VA`:** Confirmed zero bugs in `telegramWebhook`, `callback.ts`, or `BIND#`. Delivery took `5.7 s` and the original bilingual Polly clip was `25.0 s`, so the first physical phone tap arrived at `T+40.2 s` (`15.2 s` past the `T+25 s` cutoff).
+1. **CloudWatch & DynamoDB diagnosis of `TEAM-CH3VA`:** We found no fault in `telegramWebhook`, `callback.ts`, or `BIND#`. Telegram accepted the message in `5.654 s` (`06:26:29.386Z` → `06:26:35.040Z`). The original `25.0 s` clip already filled the entire `25 s` window. The first callback completed at `06:27:09.545Z` (`T+40.2 s`, `15.2 s` past cutoff). Neither handset arrival nor the exact tap time was measured.
 2. **Physical timing & Telegram polish (redeployed live to `ap-south-1`):**
    - Raised driver ACK deadline from `25 s` → `35 s` across `packages/core`, `policies/policy-manifest.json`, `services/backend`, `apps/web`, and `tools/smoke.ts`.
-   - Tightened bilingual **Amazon Polly neural `Kajal`** script (`25.0 s` → **`17.304 s`**, `103,868 bytes` live on CloudFront `/v1/voice`), leaving ~14 s of tap buffer after full audio playback.
-   - Deduplicated Telegram caption so the read-only CloudFront receipt link appears once cleanly at the bottom (`10× drill clock · Receipt: <url>`).
+   - Tightened bilingual **Amazon Polly neural `Kajal`** script (`25.0 s` → **`17.304 s`**, `103,868 bytes` live on CloudFront `/v1/voice`), leaving about 12 s after playback at the original acceptance delay. The earlier 14 s estimate assumes faster delivery.
+   - Deduplicated Telegram caption so the read-only CloudFront receipt link appears once cleanly at the bottom below the simulated 90-second drill label (05:15-05:30 IST compressed to 90 s).
    - Raised `telegramWebhook` `answerCallbackQuery` timeout (`850 ms` → `2000 ms`) and fixed `tools/desk.ts` to open both `/dispatch` and `/supervisor` in a single Chrome `--new-window` invocation.
 3. **Real physical phone verification passed:**
-   - **Run A (`TEAM-WNUTA`):** On-time physical phone Telegram ACK `<35 s` + `17.3 s` Polly audio + `AVP Acknowledge → ALLOW` + `DRILL_RESOLVED`.
+   - **Run A (`TEAM-WNUTA`):** On-time physical phone Telegram ACK at `T+7.135 s` (`<35 s`) + `17.3 s` Polly audio (full playback not established) + `AVP Acknowledge → ALLOW` + `DRILL_RESOLVED`.
    - **Run B (`TEAM-OEVJQ`):** Missed `35 s` ACK → `T+35 s` escalation (`Y-05 needs you`) → `T+90 s` `EXPIRED` → clean resolution (`ACTIVE` pointer currently cleared).
 4. **Operator UI visibility polish (republished `--web-only` to CloudFront):**
    - Surfaced **`Summarize for next shift`** and **`Read Step Functions history`** directly inside `DemoInboxSheet` Supervisor Inbox (live Strands + Nova Lite & `GetExecutionHistory` on `/supervisor`; honest local clause preview & recorded workflow events on public sandbox).
@@ -32,7 +34,7 @@
 | `PrivateBindings` `ACTIVE` pointer | Cleared (`present: false`) |
 | SSM switches | `/kohraguard/ai-enabled=true`, `/kohraguard/team-send-armed=true` |
 
-## Next Concrete Steps (Turn 4B — Final Submission)
+## Next Concrete Steps (Turn 4B - Final Submission)
 
 1. Write judge-facing root `README.md` (architecture diagram, live CloudFront URL, verification commands, CC BY 4.0 / IMD attribution, honest limitations).
 2. Record demo video (public CloudFront sandbox + Run A on-time phone ACK + Run B escalation, inline Nova brief, Step Functions history, `EXPIRED`, early `AVP DENY` → recheck `AVP ALLOW`).

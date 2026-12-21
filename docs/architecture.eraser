@@ -1,4 +1,4 @@
-// KohraGuard — Deployed AWS Architecture (ap-south-1, 98 CloudFormation Resources)
+// KohraGuard - Deployed AWS Architecture (ap-south-1, 98 CloudFormation Resources)
 // Paste directly into https://app.eraser.io/ (Architecture Diagram) and export as docs/architecture.png
 
 direction right
@@ -6,7 +6,7 @@ direction right
 People [label: "Users & Devices"] {
   Visitor [label: "Public Browser\n(Zero-Login Sandbox)"]
   Operator [label: "Operator Browsers\n(/dispatch + /supervisor)"]
-  Desk [label: "Loopback Adapter\n(tools/desk.ts · 127.0.0.1:4785)"]
+  Desk [label: "Private operator desk\n(local IAM bridge to Mumbai Lambda)\nLoopback Adapter · tools/desk.ts · 127.0.0.1:4785"]
   Driver [label: "Consented Parked Driver\n(Telegram Mobile)"]
 }
 
@@ -20,7 +20,7 @@ Mumbai [label: "AWS Mumbai (ap-south-1) · KohraGuard CDK Stack"] {
   Public [icon: aws-lambda, label: "publicApi\n(Node 22 ESM)"]
   OperatorFn [icon: aws-lambda, label: "operatorApi\n(IAM-Only Private)"]
   Webhook [icon: aws-lambda, label: "telegramWebhook\n(Secret + Actor Check)"]
-  Policy [icon: aws-verified-permissions, label: "Verified Permissions\n(STRICT · 25 Cedar Policies)"]
+  Policy [icon: aws-verified-permissions, label: "Amazon Verified Permissions (Cedar)\n(STRICT · 25 Cedar Policies)"]
   Workflow [icon: aws-step-functions, label: "Step Functions Standard\n(T+35 s ACK · T+90 s Expiry)"]
   Workers [icon: aws-lambda, label: "5 Task Lambdas\n(Notify · Ownership · Escalate · Review · Fault)"]
   Polly [icon: aws-polly, label: "Amazon Polly\n(Neural Kajal hi-IN/en-IN)"]

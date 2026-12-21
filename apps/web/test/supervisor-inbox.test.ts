@@ -65,7 +65,7 @@ describe("Supervisor Inbox inline brief, history, and early ResolveDrill AVP DEN
       }),
     );
 
-    expect(teamHtml).toContain("DUTY SUPERVISOR INBOX · COACH Y-05 · TEAM-TEST1");
+    expect(teamHtml).toContain("DUTY SUPERVISOR INBOX · BUS Y-05 · TEAM-TEST1");
     expect(teamHtml).toContain("Summarize for next shift");
     expect(teamHtml).toContain("Read Step Functions history");
     expect(teamHtml).toContain("VERIFIED_SELECTION · 785 ms");
@@ -192,7 +192,7 @@ describe("Supervisor Inbox inline brief, history, and early ResolveDrill AVP DEN
 
     // Inline AVP DENY card appears inside the Supervised Recovery Gate without duplicating a raw alert
     expect(html).toContain("Supervised Recovery Gate (Cedar ResolveDrill)");
-    expect(html).toContain("AVP · ResolveDrill → ");
+    expect(html).toContain("Amazon Verified Permissions (Cedar) · ResolveDrill → ");
     expect(html).toContain("DENY");
     expect(html).toContain("forbid-resolve-hold-still-present");
     expect(html).toContain("The latest check still shows a hold near Mathura.");

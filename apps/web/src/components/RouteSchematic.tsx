@@ -208,8 +208,8 @@ export function RouteSchematic({
                   ? "उत्तरी छोर (10.1 km / 8.4 km) साफ, पर दक्षिण (120 m / 100 m) अभी भी HOLD है।"
                   : "North clears (10.1 km / 8.4 km), but south still holds (120 m / 100 m)."
                 : lang === "hi"
-                  ? "11:30 और 12:30 IST जोड़ी चारों स्थानों पर ≥ 5.3 km — नियंत्रित पुनर्विचार हेतु पात्र।"
-                  : "11:30 + 12:30 IST pair ≥ 5.3 km at all 4 areas — qualifies as later review packet."}
+                  ? "11:30 और 12:30 IST पर चारों स्थानों की जाँच सफल रही। न्यूनतम दृश्यता 5,260 मीटर (लगभग 5.3 किमी) थी। अब समीक्षा की जा सकती है।"
+                  : "Two later cleared weather hours (11:30 & 12:30 IST). All 4 areas passed the review checks, with a minimum of 5,260 m (about 5.3 km)."}
             </span>
           </div>
         )}
@@ -573,7 +573,7 @@ export function RouteSchematic({
         </ol>
       </div>
 
-      {/* Selected Waypoint Inspector (inline on the same baseline — no modal needed) */}
+      {/* Selected Waypoint Inspector (inline on the same baseline - no modal needed) */}
       {selectedArea && selectedEval && (
         <div
           role="region"
@@ -609,7 +609,7 @@ export function RouteSchematic({
               <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
                 {selectedArea.temperatureC !== null && selectedArea.dewPointC !== null
                   ? `${selectedArea.temperatureC.toFixed(1)}°C / ${selectedArea.dewPointC.toFixed(1)}°C`
-                  : "—"}
+                  : "-"}
               </dd>
             </div>
             <div>
@@ -617,7 +617,7 @@ export function RouteSchematic({
               <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
                 {selectedArea.spreadTenthsC !== null
                   ? `${(selectedArea.spreadTenthsC / 10).toFixed(1)}°C`
-                  : "—"}
+                  : "-"}
               </dd>
             </div>
             <div>
@@ -625,7 +625,7 @@ export function RouteSchematic({
               <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
                 {selectedArea.relativeHumidityPct !== null && selectedArea.windSpeedMs !== null
                   ? `${selectedArea.relativeHumidityPct}% · ${selectedArea.windSpeedMs.toFixed(2)} m/s`
-                  : "—"}
+                  : "-"}
               </dd>
             </div>
             <div>
@@ -642,7 +642,7 @@ export function RouteSchematic({
                 ? `चार-स्थान औसत ${assessment.meanVisibilityM.toLocaleString("en-IN")} m है, लेकिन सबसे कम मान ${formatVisibilityShort(assessment.limitingVisibilityM)} (${areaName(assessment.limitingAreaId)}) है।`
                 : `4-point arithmetic mean is ${assessment.meanVisibilityM.toLocaleString("en-IN")} m, hiding the ${formatVisibilityShort(assessment.limitingVisibilityM)} limiting estimate near ${assessment.limitingAreaName}.`}
               {selectedEval.moistureCaution &&
-                " Signals disagree: 04:00–09:00 moisture + light-wind caution applies even with high modeled visibility."}
+                " Signals disagree: 04:00-09:00 moisture + light-wind caution applies even with high modeled visibility."}
             </p>
           )}
         </div>
@@ -677,8 +677,8 @@ export function RouteSchematic({
                   : "See what happened next →"
                 : hindsightStep === "0930"
                   ? lang === "hi"
-                    ? "11:30–12:30 सुधार जोड़ी देखें →"
-                    : "Next: 11:30–12:30 recovery pair →"
+                    ? "11:30-12:30 सुधार जोड़ी देखें →"
+                    : "Next: 11:30-12:30 recovery pair →"
                   : lang === "hi"
                     ? "← 04:30 IST डिस्पैच आधार पर लौटें"
                     : "← Return to 04:30 IST dispatch slice"}

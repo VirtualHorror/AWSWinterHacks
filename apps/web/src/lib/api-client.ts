@@ -344,7 +344,7 @@ export function createDrillClient(route: BoardRoute) {
     if (!desk) throw new Error("Operator view required.");
     session ??= await request("/desk/session");
     if (!session?.nonce || !session.publicOrigin?.startsWith("https://")) {
-      throw new Error("Unable to connect to the operator desk.");
+      throw new Error("Unable to connect to the private operator desk (local IAM bridge to Mumbai Lambda).");
     }
     try {
       return await request("/desk", body, { "x-kg-desk": session.nonce });

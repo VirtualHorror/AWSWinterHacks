@@ -189,7 +189,7 @@ function PipelineTileGlyph({ id, color }: { id: PipelineTileState["id"]; color: 
 
 /**
  * Upgrade #3: Compact 6-Tile Koto Live AWS Pipeline Strip tucked cleanly inside
- * the expandable AWS activity drawer — never cluttering the departure-board hero.
+ * the expandable AWS activity drawer - never cluttering the departure-board hero.
  */
 export function KotoPipelineStrip({
   tiles,

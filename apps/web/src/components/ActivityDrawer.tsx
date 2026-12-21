@@ -1,3 +1,4 @@
+import { displayMessage } from "@/lib/display-copy";
 import type { WorkflowEntry } from "@/lib/api-client";
 import { type DrillRun, type DutyBriefResult, type PolicyDecision } from "@kohraguard/core";
 import { KotoPipelineStrip, type PipelineTileState } from "@/components/koto/KotoGlyphs";
@@ -98,24 +99,24 @@ export function ActivityDrawer({
                 <div>
                   <dt className="tabular-mono text-[11px] text-[#ACBFCC]">delivery</dt>
                   <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
-                    {run?.deliveryState ?? "—"}
+                    {run?.deliveryState ?? "-"}
                   </dd>
                 </div>
                 <div>
                   <dt className="tabular-mono text-[11px] text-[#ACBFCC]">owner</dt>
                   <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
-                    {run?.ownerState ?? "—"}
+                    {run?.ownerState ?? "-"}
                   </dd>
                 </div>
                 <div>
                   <dt className="tabular-mono text-[11px] text-[#ACBFCC]">case</dt>
                   <dd className="tabular-mono mt-0.5 font-semibold text-[#F6F7F4]">
-                    {run?.caseState ?? "—"}
+                    {run?.caseState ?? "-"}
                   </dd>
                 </div>
                 <div>
                   <dt className="tabular-mono text-[11px] text-muted-foreground">workflow outcome</dt>
-                  <dd className="tabular-mono mt-0.5 font-semibold">{run?.workflowOutcome ?? "—"}</dd>
+                  <dd className="tabular-mono mt-0.5 font-semibold">{run?.workflowOutcome ?? "-"}</dd>
                 </div>
               </dl>
 
@@ -132,11 +133,11 @@ export function ActivityDrawer({
                     </span>
                     <span className="tabular-mono text-[11px] text-[#ACBFCC]">
                       {lastPolicyDecision.source === "AVP"
-                        ? `AVP · ${lastPolicyDecision.latencyMs} ms`
+                        ? `Amazon Verified Permissions (Cedar) · ${lastPolicyDecision.latencyMs} ms`
                         : "Local simulation"}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#F6F7F4]">{lastPolicyDecision.plainReason}</p>
+                  <p className="mt-1 text-xs text-[#F6F7F4]">{displayMessage(lastPolicyDecision.plainReason)}</p>
                   {lastPolicyDecision.determiningAliases.length > 0 && (
                     <p className="tabular-mono mt-1 text-[11px] text-[#80BDFF]">
                       Determining policy: {lastPolicyDecision.determiningAliases.join(", ")}
@@ -255,7 +256,7 @@ export function ActivityDrawer({
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="tabular-mono text-[#ACBFCC]">{evt.timestampIstLabel}</span>
-                        <span className="font-semibold text-[#F6F7F4]">{evt.title}</span>
+                        <span className="font-semibold text-[#F6F7F4]">{displayMessage(evt.title)}</span>
                         {evt.policyVerdict && (
                           <span
                             className="tabular-mono rounded px-1.5 py-0.5 text-[10px] font-bold"
@@ -271,7 +272,7 @@ export function ActivityDrawer({
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[#ACBFCC]">{evt.detail}</p>
+                      <p className="mt-0.5 text-[#ACBFCC]">{displayMessage(evt.detail)}</p>
                       {evt.policyAlias && (
                         <p className="tabular-mono mt-1 text-xs text-ring">{evt.policyAlias}</p>
                       )}

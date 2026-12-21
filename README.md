@@ -1,6 +1,6 @@
-[![KohraGuard departure board. Coach Y-05 is on HOLD. Mathura has 80 m modelled visibility. The notice expires at 05:30 IST.](docs/showcase/hero-departure-board.png)](https://d2l5k41kdjatjt.cloudfront.net/)
+[![KohraGuard departure board. Intercity bus Y-05 is on HOLD. Mathura has 80 m modelled visibility. The notice expires at 05:30 IST.](docs/showcase/hero-departure-board.png)](https://d2l5k41kdjatjt.cloudfront.net/)
 
-**[Live Demo](https://d2l5k41kdjatjt.cloudfront.net/)** · **[Demo Video (2:52)](https://youtu.be/S2x6WEojGkA)** · [Architecture](#architecture) · [Verified Claim Ledger](#claim-to-evidence-verification-matrix) · [Local Verify](#local-verify) · [AWS Builder Center Blog](docs/builder-center-blog.md)
+**[Live Demo](https://d2l5k41kdjatjt.cloudfront.net/)** · [Architecture](#architecture) · [Verified Claim Ledger](#claim-to-evidence-verification-matrix) · [Local Verify](#local-verify) · [AWS Builder Center Blog](docs/builder-center-blog.md)
 
 ![127/127 offline tests](https://img.shields.io/badge/offline_tests-127%2F127-207045?style=flat-square)
 ![98 AWS CDK resources · ap-south-1](https://img.shields.io/badge/98_AWS_CDK_resources-ap--south--1-0059B3?style=flat-square)
@@ -8,23 +8,23 @@
 ![Zero-Docker Node 22 ESM](https://img.shields.io/badge/Zero--Docker-Node_22_ESM-35485A?style=flat-square)
 ![Impeccable Audit: 0 findings](https://img.shields.io/badge/Impeccable_Audit-0_findings-207045?style=flat-square)
 
-# KohraGuard · Should the 05:15 coach leave?
+# KohraGuard · Should the 05:15 intercity bus leave?
 
-**6,400 m at Greater Noida. 80 m near Mathura.** A route average of 3,745 m hides the two lowest estimates. KohraGuard replays a winter morning on the Yamuna Expressway and asks who still owns the decision when the fog alert expires.
+**6,400 m at Greater Noida. 80 m near Mathura.** A route average of 3,745 m hides the two lowest estimates. KohraGuard replays a winter morning (15 December 2025, intercity bus Y-05) on the Yamuna Expressway and asks who still owns the decision when the fog alert expires.
 
 At **05:30 IST**, the notice expires. **The hold stays open.** A driver can acknowledge it, a supervisor can take responsibility, and only a reviewed case can close. Nothing in this training drill authorizes departure.
 
-**Try it in 90 seconds** · Open the [no-login sandbox](https://d2l5k41kdjatjt.cloudfront.net/), choose **Try early close (Cedar)**, then **Send to demo inbox**. Leave the driver unanswered. At 35 seconds watch **Supervisor view**. After 90 seconds, open **AWS activity**. No phone message is sent.
+**Try it in 90 seconds** · This is a simulated 90-second drill (05:15-05:30 IST compressed to 90 s). Open the [no-login sandbox](https://d2l5k41kdjatjt.cloudfront.net/), choose **Try early close (Cedar)**, then **Send to demo inbox**. Leave the driver unanswered. At 35 seconds watch **Supervisor view**. After 90 seconds, open **AWS activity**. No phone message is sent.
 
 ## What We Tested on AWS → What Happened
 
 | Test | What the service returned | Open the full capture |
 |:---|:---|:---:|
-| **Close without evidence** | Amazon Verified Permissions returned **`ResolveDrill → DENY`**. Four Cedar rules applied, including `forbid-resolve-hold-still-present`. The preview changed no case. | [![Magenta AVP refusal with four determining policy aliases](docs/showcase/avp-cedar-deny.png)](docs/showcase/avp-cedar-deny.png) |
+| **Close without evidence** | Amazon Verified Permissions (Cedar) returned **`ResolveDrill → DENY`**. Four Cedar rules applied, including `forbid-resolve-hold-still-present`. The preview changed no case. | [![Magenta Amazon Verified Permissions refusal with four determining policy aliases](docs/showcase/avp-cedar-deny.png)](docs/showcase/avp-cedar-deny.png) |
 | **Miss the deadline** | Step Functions reached **`ReviewOutstanding`** and succeeded. DynamoDB still showed **`EXPIRED` · `SUPERVISOR_DUE` · `NEEDS_REVIEW`**. The six tiles and four events are from the same sandbox drill. | [![AWS activity after expiry, including the recorded Step Functions events](docs/showcase/expired-and-activity.png)](docs/showcase/expired-and-activity.png) |
 | **Switch to Live model** | At **17:30 IST, 20 Dec 2026**, the Mumbai Lambda returned **`CHECK_LOCALLY`**. Mathura was lowest at 5,980 m, displayed as 6.0 km. This read-only check cannot change the replay. | [![Live Open-Meteo screen for all four areas](docs/showcase/live-model-check.png)](docs/showcase/live-model-check.png) |
 
-**Finish the drill** · In **Supervisor view**, choose **Take responsibility** if unowned, **Load 11:30 + 12:30 evidence packet**, confirm the simulated local check, then **Request Cedar ResolveDrill**. The packet is tied to the run and version for 60 seconds. Reload it if it goes stale. A valid request returns `ALLOW` and `DRILL_RESOLVED`.
+**Finish the drill** · In **Supervisor view**, choose **Take responsibility** if unowned, **Load two later cleared weather hours (11:30 & 12:30 IST)**, confirm the simulated local check, then **Request Cedar ResolveDrill**. These checks are tied to the run and version for 60 seconds. Reload them if the case changes or the checks go stale. A valid request returns `ALLOW` and `DRILL_RESOLVED`.
 
 ### What the average hides
 
@@ -35,7 +35,7 @@ At **05:30 IST**, the notice expires. **The hold stays open.** A driver can ackn
 | Mathura · 4.18 km | **80 m** | **120 m** | 7,580 m | 9,580 m | **5,980 m** |
 | Agra · 3.78 km | **100 m** | **100 m** | 5,260 m | 10,520 m | 6,940 m |
 
-The first four time columns cover **15 Dec 2025**. Only 04:30 feeds the 05:15 decision. At 09:30 the depot improves while both southern estimates remain below 200 m. The later pair qualifies for review because both hours have complete coverage, at least 2,000 m at all four points and no moisture caution. The final column is a separate **20 Dec 2026** observation of the live model.
+The grid offset is the distance from each route marker to the point returned by the forecast model. The first four time columns cover **15 Dec 2025**. Only 04:30 feeds the 05:15 decision. At 09:30 the depot improves while both southern estimates remain below 200 m. The later pair qualifies for review because both hours have complete coverage, at least 2,000 m at all four points and no moisture caution. The final column is a separate **20 Dec 2026** observation of the live model.
 
 [Rules v1](packages/core/src/rules.json) hold on any visibility below 1,000 m, missing, stale or inconsistent coverage, or a morning moisture caution. Between 04:00 and 09:00 IST, even a high estimate needs scrutiny if the temperature and dew point are within 1°C, humidity is at least 95% and wind is at most 2 m/s. A failed fetch with no usable backup shows **Live feed unavailable**.
 
@@ -46,7 +46,7 @@ The first four time columns cover **15 Dec 2025**. Only 04:30 feeds the 05:15 de
 |:---|:---|
 | Open-Meteo via Lambda, 20 Dec, 11:15 IST | 7,420 / 7,340 / 7,120 / 7,340 m. The [earlier smoke run](handoffs/turn-3-to-turn-4.md) reported 834 ms on fetch and 20 ms on a cache hit. |
 | Open-Meteo via Lambda, 17:30 IST | The first attempt returned 503. A retry returned four valid cells. A follow-up cache read reported 4 ms. |
-| AVP early-close preview | 134 ms cold and 41 ms warm in the earlier smoke run. A [separate rejected mutation](handoffs/turn-4a-to-turn-4b.md) took 46 ms. |
+| Amazon Verified Permissions (AVP) early-close preview | 134 ms cold and 41 ms warm in the earlier smoke run. A [separate rejected mutation](handoffs/turn-4a-to-turn-4b.md) took 46 ms. |
 | Telegram webhook | The earlier check confirmed callback-only registration and rejected an unsigned POST with 403. |
 
 These are individual observations. The weather timing covers acquisition inside Lambda, and AVP timing covers the authorization call. Neither measures browser round-trip time.
@@ -55,26 +55,28 @@ These are individual observations. The weather timing covers acquisition inside 
 
 ## Claim-to-Evidence Verification Matrix
 
-Each row links the implementation to a check. Offline tests exercise code and service contracts. Live measurements come from the [audit record](handoffs/turn-6-audit-and-docs.md) and earlier runs. Video timestamps link directly to the [2:52 demo recording](https://youtu.be/S2x6WEojGkA).
+Each row links the implementation to a check. Offline tests exercise code and service contracts. Live measurements come from the [audit record](handoffs/turn-6-audit-and-docs.md) and earlier runs. The 22:41 weather check, 24 ms refusal and 619 ms shift brief below came from a separate demonstration. The linked screenshots and smoke tests show other runs, so their readings and timings differ.
 
-| Video | Claim | Implementation | Verification |
-|:---:|:---|:---|:---|
-| [`00:00`](https://youtu.be/S2x6WEojGkA?t=0) (`09:30` at `00:15`) | The 04:30 archive yields `HOLD` at 80 m (09:30 hindsight at `00:15`) | [Raw data](fixtures/dec15-2025.raw.json) · [Digest](fixtures/dec15-2025.meta.json) · [evaluateCorridorGate](packages/core/src/gate.ts) | [Fixture integrity](packages/core/test/fixture.test.ts) · [Gate tests](packages/core/test/gate.test.ts) |
-| [`00:22`](https://youtu.be/S2x6WEojGkA?t=22) | The live screen checks all four cells, units and timestamps (`CHECK LOCALLY 4.5 km`, `22:41 IST`) | [publicApi](services/backend/src/publicApi.ts) · [liveCorridor](services/backend/src/weather.ts) · [normalizeLiveResponse](packages/core/src/weather.ts) | [Weather tests](packages/core/test/weather.test.ts) · [Live capture](docs/showcase/live-model-check.png) |
-| [`00:31`](https://youtu.be/S2x6WEojGkA?t=31) (Polly `00:41–00:58`, ACK `00:58`) | Run A delivered bilingual Polly `Kajal` audio and accepted the bound `<35 s` phone ACK | [Script](packages/core/src/notice.ts) · [synthesize](services/backend/src/voice.ts) · [notify](services/backend/src/sfnNotify.ts) · [matchesBinding](services/backend/src/callback.ts) · [telegramWebhook](services/backend/src/telegramWebhook.ts) | [Notice](packages/core/test/notice.test.ts) · [Send and callback regression](services/backend/test/api.test.ts) · [Phone trials](handoffs/turn-4a-to-turn-4b.md) |
-| [`01:05`](https://youtu.be/S2x6WEojGkA?t=65) | A matching Cedar forbid overrides a permit (live `AVP DENY`, `24 ms`, `TEAM-F4CFH`) | [Schema](policies/schema.cedarschema.json) · [Permits](policies/actions.cedar) · [Forbids](policies/close.cedar) · [Aliases](policies/policy-manifest.json) · [mapDecision](services/backend/src/avp.ts) | [Cedar WASM matrix](policies/test/policy.test.ts) · [Live denial](docs/showcase/avp-cedar-deny.png) |
-| [`01:15`](https://youtu.be/S2x6WEojGkA?t=75) (console `01:41`, `EXPIRED` `01:57`) | Run B missed the 35 s ACK cutoff (`Y-05 needs you`), Step Functions green graph, and `EXPIRED` at 90 s | [computeDrillClock](packages/core/src/clock.ts) · [Absolute waits](infra/workflow.ts) · [escalate and review](services/backend/src/steps.ts) | [Boundary tests](packages/core/test/clock.test.ts) · [Expired sandbox](docs/showcase/expired-and-activity.png) |
-| [`02:06`](https://youtu.be/S2x6WEojGkA?t=126) (`DRILL_RESOLVED` `02:13`) | Closure needs ownership, fresh `11:30+12:30` evidence, local confirmation and live `AVP ALLOW` | [act](services/backend/src/incidents.ts) · [evidenceFor](services/backend/src/domain.ts) · [Conditional save](services/backend/src/storage.ts) · [Inbox](apps/web/src/components/DemoInboxSheet.tsx) | [Races and recovery](services/backend/test/incidents.test.ts) · [Supervisor](apps/web/test/supervisor-inbox.test.ts) · [Client](apps/web/test/client.test.ts) |
-| [`01:28`](https://youtu.be/S2x6WEojGkA?t=88) | The optional shift brief selects two approved clauses (`VERIFIED_SELECTION · 619 ms`, Strands + Nova Lite) or returns a template | [briefComposer](services/backend/src/briefComposer.ts) · [verifyClauseSelection](packages/core/src/brief.ts) · [operatorApi](services/backend/src/operatorApi.ts) | [Verifier](packages/core/test/brief.test.ts) · [Composer](services/backend/test/briefComposer.test.ts) · [Live results](handoffs/turn-3-to-turn-4.md) |
-| [`02:20`](https://youtu.be/S2x6WEojGkA?t=140) (`127 passed` `02:30`, live sandbox `02:38`) | Public, callback and operator traffic have different permissions (architecture PNG, `127/127` tests, public CloudFront sandbox) | [CDK stack](infra/stack.ts) · [Desk](tools/desk.ts) · [Request checks](tools/desk-security.ts) | [10 CDK tests](infra/test/stack.test.ts) · [Desk tests](tools/test/desk.test.ts) · [Smoke harness](tools/smoke.ts) |
+| Claim | Implementation | Verification |
+|:---|:---|:---|
+| The 04:30 archive yields `HOLD` at 80 m (09:30 is shown separately as hindsight) | [Raw data](fixtures/dec15-2025.raw.json) · [Digest](fixtures/dec15-2025.meta.json) · [evaluateCorridorGate](packages/core/src/gate.ts) | [Fixture integrity](packages/core/test/fixture.test.ts) · [Gate tests](packages/core/test/gate.test.ts) |
+| The live screen checks all four cells, units and timestamps (`CHECK LOCALLY 4.5 km`, `22:41 IST`) | [publicApi](services/backend/src/publicApi.ts) · [liveCorridor](services/backend/src/weather.ts) · [normalizeLiveResponse](packages/core/src/weather.ts) | [Weather tests](packages/core/test/weather.test.ts) · [Live capture](docs/showcase/live-model-check.png) |
+| Run A delivered bilingual Polly `Kajal` audio and accepted the bound `<35 s` phone ACK | [Script](packages/core/src/notice.ts) · [synthesize](services/backend/src/voice.ts) · [notify](services/backend/src/sfnNotify.ts) · [matchesBinding](services/backend/src/callback.ts) · [telegramWebhook](services/backend/src/telegramWebhook.ts) | [Notice](packages/core/test/notice.test.ts) · [Send and callback regression](services/backend/test/api.test.ts) · [Phone trials](handoffs/turn-4a-to-turn-4b.md) |
+| A matching Cedar forbid overrides a permit (live `AVP DENY`, `24 ms` in a separate preview, `TEAM-F4CFH`) | [Schema](policies/schema.cedarschema.json) · [Permits](policies/actions.cedar) · [Forbids](policies/close.cedar) · [Aliases](policies/policy-manifest.json) · [mapDecision](services/backend/src/avp.ts) | [Cedar WASM matrix](policies/test/policy.test.ts) · [Live denial](docs/showcase/avp-cedar-deny.png) |
+| Run B missed the 35 s ACK cutoff (`Y-05 needs you`), Step Functions green graph, and `EXPIRED` at 90 s | [computeDrillClock](packages/core/src/clock.ts) · [Absolute waits](infra/workflow.ts) · [escalate and review](services/backend/src/steps.ts) | [Boundary tests](packages/core/test/clock.test.ts) · [Expired sandbox](docs/showcase/expired-and-activity.png) |
+| Closure needs ownership, fresh checks for the two later cleared weather hours (11:30 & 12:30 IST), local confirmation and live `AVP ALLOW` to reach `DRILL_RESOLVED` | [act](services/backend/src/incidents.ts) · [evidenceFor](services/backend/src/domain.ts) · [Conditional save](services/backend/src/storage.ts) · [Inbox](apps/web/src/components/DemoInboxSheet.tsx) | [Races and recovery](services/backend/test/incidents.test.ts) · [Supervisor](apps/web/test/supervisor-inbox.test.ts) · [Client](apps/web/test/client.test.ts) |
+| The optional shift brief selects two approved clauses (`VERIFIED_SELECTION · 619 ms`, Strands + Nova Lite) or returns a template | [briefComposer](services/backend/src/briefComposer.ts) · [verifyClauseSelection](packages/core/src/brief.ts) · [operatorApi](services/backend/src/operatorApi.ts) | [Verifier](packages/core/test/brief.test.ts) · [Composer](services/backend/test/briefComposer.test.ts) · [Live results](handoffs/turn-3-to-turn-4.md) |
+| Public, callback and operator traffic have different permissions (architecture PNG, `127/127` tests, public CloudFront sandbox) | [CDK stack](infra/stack.ts) · [Desk](tools/desk.ts) · [Request checks](tools/desk-security.ts) | [10 CDK tests](infra/test/stack.test.ts) · [Desk tests](tools/test/desk.test.ts) · [Smoke harness](tools/smoke.ts) |
 
 ## Architecture
 
-[![KohraGuard on AWS Mumbai. Browser, operator desk, weather feed, workflow and phone.](docs/architecture.png)](docs/architecture.png)
+The two original Eraser exports are [`docs/architecture.png`](docs/architecture.png) (overview) and [`docs/architecture-detailed.png`](docs/architecture-detailed.png) (individual entry paths). Both retain the Eraser watermark.
 
-**One public URL, three ways in.** CloudFront serves the site and preview audio from private S3 using Origin Access Control. It forwards uncached `/v1/*` requests to the HTTP API. The Telegram webhook registers directly with API Gateway. The operator desk invokes Lambda through IAM on a separate path.
+[![KohraGuard on AWS Mumbai. Browser, private operator desk (local IAM bridge to Mumbai Lambda), weather feed, workflow and phone.](docs/architecture.png)](docs/architecture.png)
 
-[![Detailed ingress paths for CloudFront, the Telegram callback and the IAM operator desk](docs/architecture-detailed.png)](docs/architecture-detailed.png)
+**One public URL, three ways in.** CloudFront serves the site and preview audio from private S3 using Origin Access Control. It forwards uncached `/v1/*` requests to the HTTP API. The Telegram webhook registers directly with API Gateway. The private operator desk (local IAM bridge to Mumbai Lambda) invokes a separate function through AWS Identity and Access Management (IAM).
+
+[![Detailed ingress paths for CloudFront, the Telegram callback and the private operator desk](docs/architecture-detailed.png)](docs/architecture-detailed.png)
 
 *Open either Eraser export at full size. Arrows group related services. The notifier calls Telegram after Polly synthesis. The private composer calls Bedrock through an APAC inference profile. See the [editable topology](docs/architecture.eraser) and [stack definition](infra/stack.ts) for individual calls.*
 
@@ -82,14 +84,14 @@ Each row links the implementation to a check. Offline tests exercise code and se
 |:---|:---|
 | **Public browser** | Six API routes for weather, the cached audio redirect, receipts, sandbox creation, actions and early-close preview. The public role can read a team receipt by ID. It cannot write team cases or access `PrivateBindings`. |
 | **Telegram callback** | `POST /v1/telegram` verifies the secret, private chat, actor, message, run, edition, version and deadline. A successful ACK and its update deduplication record commit together. |
-| **Operator desk** | `127.0.0.1:4785` checks host, origin, JSON, nonce and command shape. Only the IAM path starts a team drill, requests a live shift brief or reads filtered execution history. Public users see recorded case events and a local clause preview. |
+| **Private operator desk** | `127.0.0.1:4785` checks host, origin, JSON, nonce and command shape. Only the IAM path starts a team drill, requests a live shift brief or reads filtered execution history. Public users see recorded case events and a local clause preview. |
 
 <details>
 <summary><strong>Follow one missed acknowledgement through AWS</strong></summary>
 
 ```mermaid
 sequenceDiagram
-    participant D as Operator desk
+    participant D as Private operator desk
     participant L as Application Lambdas
     participant V as Verified Permissions
     participant DB as DynamoDB
@@ -140,20 +142,26 @@ A timely ACK also establishes ownership. A reviewed case can close **before** ex
 
 ## Two failures we reproduced on AWS
 
+The short labels below identify separate drill receipts. The [phone trial notes](handoffs/turn-4a-to-turn-4b.md) and [timing audit](handoffs/turn-6-audit-and-docs.md) distinguish the server events from what we could observe on the handset.
+
 ### The voice note consumed the entire ACK window
 
-On `TEAM-CH3VA`, the case was issued at **06:26:29.386Z** and Telegram accepted the message at **06:26:35.040Z**. That took 5.654 s before a **25.0 s** clip could play. The old cutoff was **25 s**. The late tap returned “This button is no longer active. Check the receipt.” The webhook finished at **06:27:09.545Z**, about **40.2 s** after issue. We measured server completion. The exact tap time is unknown.
+On `TEAM-CH3VA`, the case was issued at **06:26:29.386Z** and Telegram accepted the message at **06:26:35.040Z**. That took 5.654 s before a **25.0 s** clip could play. The old cutoff was **25 s**. Step Functions recorded escalation at **06:26:55.938Z**. The late tap returned “This button is no longer active. Check the receipt.” The webhook finished at **06:27:09.545Z**, about **40.2 s** after issue. We measured server completion. The exact tap time is unknown.
 
-We shortened both language segments and changed **25 s → 35 s**. [The preview](https://d2l5k41kdjatjt.cloudfront.net/v1/voice) measured **17.304 s · 103,868 bytes** with `ffprobe`. We also kept one receipt link, extended the callback toast timeout to 2,000 ms and tested the exact cutoff.
+We shortened both language segments and changed **25 s → 35 s**. [The preview](https://d2l5k41kdjatjt.cloudfront.net/v1/voice) measured **17.304 s · 103,868 bytes** with `ffprobe`. At the same 5.654 s acceptance delay, the new window leaves about **12 seconds** to reply after playback. We also kept one receipt link, extended the callback toast timeout to 2,000 ms and tested the exact cutoff.
 
 | Physical phone run · 20 Dec 2026 | What the receipt recorded (UTC) |
 |:---|:---|
 | **A · TEAM-WNUTA** | Issued 06:51:16.238, driver ACK allowed 06:51:23.373, no escalation. The case closed at 06:58:44.147 after review. |
 | **B · TEAM-OEVJQ** | Issued 07:03:29.152, escalated 07:04:05.946, review outstanding 07:04:59.817. The supervisor claimed, rechecked and resolved at 07:19:27.914. |
 
-### Nova returned the right fields inside a Markdown fence
+Run A’s acknowledgement came **7.135 s** after issue, too soon to infer full playback. In Run B the workflow succeeded with review outstanding. The supervisor finished that review **14 minutes and 28 seconds** later.
 
-The first live `apac.amazon.nova-lite-v1:0` responses produced **`TEMPLATE_INVALID` in 530–838 ms**. We kept the strict verifier and requested a raw single-line JSON object without backticks. We recorded **`VERIFIED_SELECTION` in 785–879 ms** and **`TEMPLATE_DISABLED` in 24 ms** with the SSM switch off.
+### Nova Lite returned the right fields inside a Markdown fence
+
+Amazon Nova Lite wrapped the JSON in Markdown backticks even when we asked for no extra keys, prose or Markdown. The first live `apac.amazon.nova-lite-v1:0` responses produced **`TEMPLATE_INVALID` in 530-838 ms**. We kept the strict verifier and requested a raw single-line JSON object starting with `{` and ending with `}` without backticks. We recorded **`VERIFIED_SELECTION` in 785-879 ms** and **`TEMPLATE_DISABLED` in 24 ms** with the SSM switch off.
+
+The [CloudWatch timestamps](handoffs/turn-6-audit-and-docs.md) on **20 December 2026 (UTC)** tell the story. The two invalid calls completed at **05:57:07.569Z** and **05:57:08.235Z**. The verified retry completed at **06:01:34.264Z**, the disabled test at **06:01:34.439Z** and a later invocation at **07:17:20.462Z**. The timings in milliseconds come from the composer. The CloudWatch entries also include the time taken by the surrounding Lambda code.
 
 Only state, version and permitted clause IDs reach the model. One tool-free Strands turn selects a reason and an action. Code checks the keys, IDs and version, then renders approved text. A timeout or malformed answer falls back to a template. The composer has no permission to change cases.
 
@@ -208,10 +216,6 @@ These controls limit individual workloads. They do not cap the AWS bill.
 - **Independent context.** [IMD’s 15 Dec bulletin, p. 1](https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2015-12-2025_1765786414.pdf#page=1) reports 20 m at Agra (Taj) during the 24 hours ending 08:30 IST. It is separate from the model inputs.
 - **Design.** Team diagrams exported from Eraser. Barlow Condensed, IBM Plex Sans, IBM Plex Mono and Noto Sans Devanagari are self-hosted via Fontsource (OFL-1.1). The UI uses Lucide icons, shadcn/ui and Radix primitives. See the [dependency lockfile](package-lock.json).
 - **AI-DLC disclosure.** We used **Antigravity / Gemini** and **Codex** for planning, TypeScript and CDK development, UI refinement, tests and debugging. Codex also assisted with the audit, screenshots and writing. [Engineering notes](handoffs/) document the iterations. The optional deployed Nova selector has a separate, limited role.
-
-## Demo video
-
-Watch the **[2:52 live AWS + physical phone demo on YouTube](https://youtu.be/S2x6WEojGkA)** covering the public CloudFront replay & live Open-Meteo check, Run A with live Hindi+English Polly `Kajal` voice and `<35 s` Telegram ACK + `AVP DENY`, and a separate unanswered Run B through `T+35 s` escalation, live Strands + Nova Lite brief (`619 ms`), Step Functions Console green graph, `T+90 s` `EXPIRED`, and `11:30+12:30` `AVP ALLOW` recovery. The [Builder Center draft](docs/builder-center-blog.md) includes the evidence and figures.
 
 **AWSome re:Inventers · WeMakeDevs × AWS Winter Hacks**
 

@@ -35,6 +35,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { displayMessage } from "@/lib/display-copy";
 import { cn } from "@/lib/utils";
 
 const CorridorDiagram = memo(RouteSchematic);
@@ -324,8 +325,8 @@ function Board({ route }: { route: BoardRoute }) {
       },
       {
         id: "cedar",
-        label: awsConfigured ? "Cedar AVP" : "Policy preview",
-        service: awsConfigured ? "Verified Permissions" : "Cedar policy mirror",
+        label: awsConfigured ? "Cedar" : "Policy preview",
+        service: awsConfigured ? "Amazon Verified Permissions (Cedar)" : "Cedar policy mirror",
         status: cedarStatus,
         detail: policy
           ? [policy.action, policy.verdict, ...policy.determiningAliases].join(" · ")
@@ -434,7 +435,7 @@ function Board({ route }: { route: BoardRoute }) {
     if (run.ownerState === "SUPERVISOR_CLAIMED") {
       return {
         primary: "Supervisor claimed ownership",
-        secondary: `${run.shortLabel} · Load 11:30+12:30 evidence to evaluate closure`,
+        secondary: `${run.shortLabel} · Load both cleared weather hours (11:30 & 12:30 IST) to evaluate closure`,
         color: "#0578FF",
       };
     }
@@ -638,7 +639,7 @@ function Board({ route }: { route: BoardRoute }) {
           {/* Slim Provenance Line (matching DEPARTURE-BOARD.svg y=156) */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-3.5 pb-2 text-xs sm:text-[14px]">
             <div className="tabular-mono flex flex-wrap items-center gap-x-2.5 gap-y-1 tracking-wider text-[#ACBFCC]">
-              <span className="font-semibold text-[#F6F7F4]">COACH Y-05</span>
+              <span className="font-semibold text-[#F6F7F4]">INTERCITY BUS Y-05</span>
               <span aria-hidden="true">/</span>
               <span>
                 {receipt
@@ -754,7 +755,7 @@ function Board({ route }: { route: BoardRoute }) {
                 (drill.error &&
                   !(anchoredPolicy?.verdict === "DENY" && drill.error === anchoredPolicy.plainReason))) && (
                 <p role="alert" className="my-2 text-sm font-semibold text-destructive">
-                  {drill.statusError ?? drill.error}{" "}
+                  {displayMessage(drill.statusError ?? drill.error ?? "")}{" "}
                   {drill.statusError && run && "Showing the last recorded state."}
                 </p>
               )}
@@ -906,7 +907,7 @@ function Board({ route }: { route: BoardRoute }) {
                           lang === "hi" && "font-hi-text text-[17px]",
                         )}
                       >
-                        {lang === "hi" ? dispatchNotice.hi.instruction : dispatchNotice.en.instruction}
+                        {lang === "hi" ? dispatchNotice.hi.instruction : displayMessage(dispatchNotice.en.instruction)}
                       </p>
 
                       {/* Unboxed Vertical Rule Deadline Block (matches DEPARTURE-BOARD.svg y=479..553) */}
@@ -936,7 +937,7 @@ function Board({ route }: { route: BoardRoute }) {
                           </div>
                           {mode === "replay" && drillClock && (
                             <span className="tabular-mono mt-1.5 text-xs text-[#FF6200]">
-                              10× drill clock: {drillClock.scenarioTimeIstLabel} ·{" "}
+                              Simulated 90-second drill (05:15-05:30 IST) · {drillClock.scenarioTimeIstLabel} ·{" "}
                               {drillClock.remainingRealSec} s left
                             </span>
                           )}
@@ -1036,22 +1037,22 @@ function Board({ route }: { route: BoardRoute }) {
                           : receipt
                             ? "Read-only receipt · training drill"
                             : supervisor
-                              ? "Simulated supervisor · same trusted operator as dispatch"
+                              ? "Private operator desk (local IAM bridge to Mumbai Lambda) · Simulated supervisor · same trusted operator as dispatch"
                               : dispatch
                                 ? run
-                                  ? "Watch for a driver response or a supervisor alert."
-                                  : "One registered driver · 35 s to acknowledge · 90 s notice"
+                                  ? "Private operator desk (local IAM bridge to Mumbai Lambda) · Watch for a driver response or a supervisor alert."
+                                  : "Private operator desk (local IAM bridge to Mumbai Lambda) · One registered driver · 35 s to acknowledge · 90 s notice"
                                 : run
                                   ? lang === "hi"
                                     ? "केवल ब्राउज़र अभ्यास"
                                     : "Browser rehearsal · keep this tab open to act"
                                   : local
                                     ? lang === "hi"
-                                      ? "90 सेकंड का स्थानीय अभ्यास · ड्राइवर व सुपरवाइज़र इनबॉक्स खुलेगा (10× घड़ी)"
-                                      : "90 s local browser rehearsal · opens driver & supervisor inbox (10× clock)"
+                                      ? "90 सेकंड का स्थानीय अभ्यास · ड्राइवर व सुपरवाइज़र इनबॉक्स खुलेगा (05:15 से 05:30 IST के 15 मिनट, 90 सेकंड में)"
+                                      : "Simulated 90-second drill (05:15-05:30 IST compressed to 90 s) · Local browser rehearsal with driver and supervisor inboxes."
                                     : lang === "hi"
-                                      ? "90 सेकंड का AWS Step Functions अभ्यास · ड्राइवर व सुपरवाइज़र इनबॉक्स खुलेगा (10× घड़ी)"
-                                      : "90 s AWS Step Functions drill · opens driver & supervisor inbox (10× clock)"}
+                                      ? "90 सेकंड का AWS Step Functions अभ्यास · ड्राइवर व सुपरवाइज़र इनबॉक्स खुलेगा (05:15 से 05:30 IST के 15 मिनट, 90 सेकंड में)"
+                                      : "Simulated 90-second drill (05:15-05:30 IST compressed to 90 s) · AWS Step Functions keeps time. Both the driver and supervisor inboxes open here."}
                       </p>
                       {canHear && (
                         <details
@@ -1070,7 +1071,7 @@ function Board({ route }: { route: BoardRoute }) {
                             {dispatchNotice.hi.voiceScript}
                           </p>
                           <p lang="en" className="mt-2">
-                            {dispatchNotice.en.voiceScript}
+                            {displayMessage(dispatchNotice.en.voiceScript)}
                           </p>
                         </details>
                       )}
@@ -1111,7 +1112,7 @@ function Board({ route }: { route: BoardRoute }) {
                           ) : (
                             <ShieldAlert className="size-4 text-[#FF4D8B]" aria-hidden="true" />
                           )}
-                          {anchoredPolicy.source === "AVP" ? "AVP" : "Preview"} · {anchoredPolicy.action} →{" "}
+                          {anchoredPolicy.source === "AVP" ? "Amazon Verified Permissions (Cedar)" : "Preview"} · {anchoredPolicy.action} →{" "}
                           <span
                             style={{
                               color: anchoredPolicy.verdict === "ALLOW" ? "#6EE750" : "#FF4D8B",
@@ -1124,7 +1125,7 @@ function Board({ route }: { route: BoardRoute }) {
                           {anchoredPolicy.determiningAliases.join(", ")}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-sm text-[#F6F7F4]">{anchoredPolicy.plainReason}</p>
+                      <p className="mt-1.5 text-sm text-[#F6F7F4]">{displayMessage(anchoredPolicy.plainReason)}</p>
                       <p className="mt-1 text-[11px] text-[#ACBFCC]">
                         {anchoredPolicy.verdict === "UNAVAILABLE"
                           ? "Authorization unavailable. No permission granted."
@@ -1291,7 +1292,7 @@ function Board({ route }: { route: BoardRoute }) {
                       <div className="mt-2.5 flex flex-col gap-2 text-xs leading-relaxed text-[#ACBFCC]">
                         <p>
                           <strong className="text-[#F6F7F4]">Area model only:</strong> Readings come from
-                          Open-Meteo gridded forecasts (offsets 3.8–4.3 km from corridor anchors), not
+                          Open-Meteo gridded forecasts (offsets 3.8-4.3 km from corridor anchors), not
                           roadside visibility sensors.
                         </p>
                         <p>
@@ -1328,7 +1329,7 @@ function Board({ route }: { route: BoardRoute }) {
         </div>
       </div>
 
-      {/* Accessible Command Dialog (⌘K — every action also directly visible on screen) */}
+      {/* Accessible Command Dialog (⌘K - every action also directly visible on screen) */}
       <CommandMenu
         open={commandOpen}
         onOpenChange={setCommandOpen}
